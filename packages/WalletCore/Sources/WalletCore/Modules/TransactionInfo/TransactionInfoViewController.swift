@@ -98,6 +98,7 @@ class TransactionInfoViewController: ThemeViewController {
     }
 
     private func openZcashResend() {
+#if !targetEnvironment(macCatalyst)
         do {
             try ZcashResendModule.present(adapter: adapter, transactionRecord: viewModel.transactionRecord) {
                 HudHelper.instance.show(banner: .sent)
@@ -105,6 +106,8 @@ class TransactionInfoViewController: ThemeViewController {
         } catch {
             HudHelper.instance.show(banner: .error(string: error.localizedDescription))
         }
+#endif
+
     }
 
     private func open(coin: Coin) {

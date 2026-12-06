@@ -1,6 +1,8 @@
 import Foundation
 import MarketKit
+#if !targetEnvironment(macCatalyst)
 import MoneroKit
+#endif
 import RxRelay
 import RxSwift
 
@@ -131,7 +133,11 @@ extension MoneroNodeManager {
     }
 
     func pingNodes(blockchainType: BlockchainType) async -> [NodePingResult] {
+#if !targetEnvironment(macCatalyst)
         await NodePinger.ping(nodes: allNodes(blockchainType: blockchainType).map(\.node))
+#else
+        [] // Monero is not available in the Mac app
+#endif
     }
 
     /// Picks the fastest of the valid, reachable TLS nodes that are not lagging behind the

@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import HsToolKit
 import MarketKit
 import ZODLSwiftWalletSDK
@@ -111,3 +112,4 @@ final class USwapZcashFinalQuoteBuilder: USwapFinalQuoteBuilder {
         )
     }
 }
+#endif

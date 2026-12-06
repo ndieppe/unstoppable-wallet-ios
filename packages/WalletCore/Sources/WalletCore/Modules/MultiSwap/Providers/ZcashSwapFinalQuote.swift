@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import BitcoinCore
 import Foundation
 import MarketKit
@@ -54,3 +55,4 @@ class ZcashSwapFinalQuote: SwapFinalQuote {
         UtxoSendHelper.feeFields(fee: fee, feeToken: baseToken, currency: currency, feeTokenRate: baseTokenRate)
     }
 }
+#endif

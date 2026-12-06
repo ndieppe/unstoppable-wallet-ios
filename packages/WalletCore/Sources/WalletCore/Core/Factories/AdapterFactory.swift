@@ -295,6 +295,7 @@ extension AdapterFactory {
             let syncMode = btcBlockchainManager.syncMode(blockchainType: .litecoin, accountOrigin: wallet.account.origin)
             return try? LitecoinAdapter(wallet: wallet, syncMode: syncMode)
 
+#if !targetEnvironment(macCatalyst)
         case (.native, .dash):
             let syncMode = btcBlockchainManager.syncMode(blockchainType: .dash, accountOrigin: wallet.account.origin)
             return try? DashAdapter(wallet: wallet, syncMode: syncMode)
@@ -331,7 +332,7 @@ extension AdapterFactory {
                     zanoKitManager: zanoKitManager
                 )
             }
-
+#endif
         case (.native, .ethereum), (.native, .binanceSmartChain), (.native, .polygon), (.native, .avalanche), (.native, .optimism), (.native, .arbitrumOne), (.native, .gnosis), (.native, .fantom), (.native, .base), (.native, .zkSync), (.native, .robinhood), (.native, .arc):
             return evmAdapter(wallet: wallet)
 

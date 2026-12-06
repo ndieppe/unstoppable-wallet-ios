@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import Foundation
 
 class ZCashReceiveAddressViewItemFactory: ReceiveAddressViewItemFactory {
@@ -20,3 +21,4 @@ extension ZcashAdapter.AddressType {
         }
     }
 }
+#endif

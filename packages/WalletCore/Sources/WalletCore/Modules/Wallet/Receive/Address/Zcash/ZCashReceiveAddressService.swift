@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import ZODLSwiftWalletSDK
 
 class ZCashReceiveAddressService: BaseReceiveAddressService {
@@ -84,3 +85,4 @@ extension SingleUseTransparentAddress {
         return mirror.children.first(where: { $0.label == "address" })?.value as? String
     }
 }
+#endif

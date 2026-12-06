@@ -1,9 +1,11 @@
 import Foundation
 import MarketKit
+#if !targetEnvironment(macCatalyst)
 import MoneroKit
 import ZanoKit
 import ZODLSwiftWalletSDK
 
+#endif
 protocol IBirthdayInputProvider {
     var lastBlockHeight: Int { get }
     func height(date: Date) -> Int
@@ -13,14 +15,17 @@ protocol IBirthdayInputProvider {
 enum BirthdayInputProviderFactory {
     static func provider(blockchainType: BlockchainType) -> IBirthdayInputProvider? {
         switch blockchainType {
+#if !targetEnvironment(macCatalyst)
         case .zcash: return ZCashBirthdayInputProvider()
         case .monero: return MoneroBirthdayInputProvider()
         case .zano: return ZanoBirthdayInputProvider()
+#endif
         default: return nil
         }
     }
 }
 
+#if !targetEnvironment(macCatalyst)
 class ZCashBirthdayInputProvider: IBirthdayInputProvider {
     var lastBlockHeight: Int {
         ZcashAdapter.newBirthdayHeight(network: ZcashNetworkBuilder.network(for: ZcashAdapter.networkType))
@@ -62,3 +67,4 @@ class ZanoBirthdayInputProvider: IBirthdayInputProvider {
         ZanoKit.RestoreHeight.getDate(height: Int64(height))
     }
 }
+#endif

@@ -35,9 +35,13 @@ extension OpenCryptoPayBroadcasterFactory {
             TronHashBroadcaster.self,
             BitcoinHexBroadcaster.self,
             SolanaHashBroadcaster.self,
+        ])
+#if !targetEnvironment(macCatalyst)
+        factory.register([
             ZanoHashBroadcaster.self,
             MoneroHashBroadcaster.self,
         ])
+#endif
         return factory
     }
 }

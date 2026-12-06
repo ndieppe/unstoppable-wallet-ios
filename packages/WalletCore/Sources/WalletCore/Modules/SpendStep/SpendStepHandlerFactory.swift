@@ -30,7 +30,11 @@ enum SpendStepHandlerFactory {
 }
 
 extension SpendStepHandlerFactory {
+#if !targetEnvironment(macCatalyst)
     static let unstoppableHandlers: [SpendStepHandler.Type] = [
         ZcashShieldStepHandler.self,
     ]
+#else
+    static let unstoppableHandlers: [SpendStepHandler.Type] = []
+#endif
 }

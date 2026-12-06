@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import Foundation
 
 /// Transparent ZEC is spent only once shielded (spec 2026-10-14 §5.3). Pure, so it is tested without the
@@ -83,3 +84,4 @@ enum ZcashShieldHelper {
         return confirmations >= 1 && confirmations < anchorConfirmations
     }
 }
+#endif

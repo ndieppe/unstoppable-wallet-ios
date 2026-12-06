@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import Alamofire
 import Foundation
 import HsToolKit
@@ -38,3 +39,4 @@ class ZanoAliasResolver {
         return address
     }
 }
+#endif

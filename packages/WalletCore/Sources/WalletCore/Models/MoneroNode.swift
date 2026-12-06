@@ -1,6 +1,8 @@
 import Foundation
+#if !targetEnvironment(macCatalyst)
 import MoneroKit
 
+#endif
 class MoneroNode {
     let name: String
     let node: Node

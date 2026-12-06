@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import RxSwift
 import SectionsTableView
 import SnapKit
@@ -200,3 +201,4 @@ extension MoneroKeyViewController {
         return MoneroKeyViewController(viewModel: viewModel)
     }
 }
+#endif

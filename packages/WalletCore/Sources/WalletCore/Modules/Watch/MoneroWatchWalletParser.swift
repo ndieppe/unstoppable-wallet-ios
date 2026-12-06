@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import MoneroKit
 
 class MoneroWatchWalletParser {
@@ -47,3 +48,4 @@ class MoneroWatchWalletParser {
         return (address, viewKey, birthdayHeight)
     }
 }
+#endif

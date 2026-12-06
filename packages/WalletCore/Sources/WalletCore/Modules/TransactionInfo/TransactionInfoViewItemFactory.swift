@@ -838,6 +838,7 @@ class TransactionInfoViewItemFactory {
             // only when the account signed it: someone else paid for a transaction that only touched it
             feeViewItem = record.fee.map { .fee(title: "tx_info.fee".localized, value: feeString(appValue: $0, rate: _rate($0.coin))) }
 
+#if !targetEnvironment(macCatalyst)
         case let record as ZcashShieldingTransactionRecord:
             sections.append(.init([.actionTitle(iconName: record.direction.txIconName, iconDimmed: false, title: record.direction.txTitle, subTitle: nil)]))
 
@@ -851,7 +852,7 @@ class TransactionInfoViewItemFactory {
             if let fee = record.fee {
                 feeViewItem = .fee(title: "tx_info.fee".localized, value: feeString(appValue: fee, rate: _rate(fee.coin)))
             }
-
+#endif
         case let record as SolanaIncomingTransactionRecord:
             sections.append(.init(receiveSection(source: record.source, appValue: record.value, from: record.from, rates: item.rates, balanceHidden: balanceHidden)))
 
@@ -967,6 +968,7 @@ class TransactionInfoViewItemFactory {
             ], footer: "tx_info.resend_description".localized))
         }
 
+#if !targetEnvironment(macCatalyst)
         if actionEnabled,
            record.source.blockchainType == .zcash,
            let zcashRecord = record as? ZcashOutgoingTransactionRecord,
@@ -976,7 +978,7 @@ class TransactionInfoViewItemFactory {
                 .option(option: .zcashResend),
             ]))
         }
-
+#endif
         sections.append(contentsOf: extraProviderFactory.sections(item: item))
 
         sections.append(.init([

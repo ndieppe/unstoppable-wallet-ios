@@ -3,12 +3,16 @@ import BitcoinCore
 import EvmKit
 import Foundation
 import MarketKit
+#if !targetEnvironment(macCatalyst)
 import MoneroKit
+#endif
 import ThorChainKit
 import TonSwift
 import TronKit
+#if !targetEnvironment(macCatalyst)
 import ZODLSwiftWalletSDK
 
+#endif
 // returned by the SwapFinalQuote base class; no broadcaster accepts it
 struct UnsupportedExecutable: ISwapExecutable {}
 
@@ -93,11 +97,12 @@ public struct UtxoExecutable: ISwapExecutable {
     public let sendParameters: SendParameters?
 }
 
+#if !targetEnvironment(macCatalyst)
 public struct ZcashExecutable: ISwapExecutable {
     public let token: Token
     public let proposal: Proposal?
 }
-
+#endif
 public struct TonExecutable: ISwapExecutable {
     enum Kind {
         // Server-built TonConnect-style transaction: build the transfer from it and sign.
@@ -158,6 +163,7 @@ public struct NearExecutable: ISwapExecutable {
     let estimate: NearSendEstimate?
 }
 
+#if !targetEnvironment(macCatalyst)
 public struct MoneroExecutable: ISwapExecutable {
     public let token: Token
     public let address: String
@@ -165,7 +171,7 @@ public struct MoneroExecutable: ISwapExecutable {
     public let priority: SendPriority
     public let memo: String?
 }
-
+#endif
 public struct ZanoExecutable: ISwapExecutable {
     public let token: Token
     public let address: String

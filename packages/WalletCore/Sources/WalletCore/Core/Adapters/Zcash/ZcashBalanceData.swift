@@ -25,10 +25,15 @@ class ZcashBalanceData: Record, Equatable {
     // available is everything the user will be able to spend: now, once confirmed, or once the transparent
     // funds are shielded (spec 2026-10-14 §5.0); `available` itself stays the private spendable balance
     var balanceData: BalanceData {
+#if !targetEnvironment(macCatalyst)
         BalanceData(
             total: full + transparent,
             available: ZcashShieldHelper.balance(available: available, full: full, transparent: transparent, threshold: ZcashAdapter.minimalThreshold)
         )
+#else
+        BalanceData(total: full + transparent, available: available)
+#endif
+
     }
 
     override public class var databaseTableName: String {

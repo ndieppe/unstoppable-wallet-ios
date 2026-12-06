@@ -102,8 +102,10 @@ extension ReceiveAddressModule {
         case .tron: TronReceiveAddressView(wallet: wallet, onDismiss: onDismiss)
         case .stellar: StellarReceiveAddressView(wallet: wallet, onDismiss: onDismiss)
         case .xrp: XrpReceiveAddressView(wallet: wallet, onDismiss: onDismiss)
+#if !targetEnvironment(macCatalyst)
         case .monero: MoneroReceiveAddressView(wallet: wallet, onDismiss: onDismiss)
         case .zcash: ZcashReceiveAddressSelectView(wallet: wallet, path: path, onDismiss: onDismiss)
+#endif
         default:
             let service = BaseReceiveAddressService(wallet: wallet)
             let viewModel = BaseReceiveAddressViewModel(service: service, viewItemFactory: ReceiveAddressViewItemFactory())

@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import RxCocoa
 import RxRelay
 import RxSwift
@@ -50,3 +51,4 @@ extension AddMoneroNodeViewModel {
         } catch {}
     }
 }
+#endif

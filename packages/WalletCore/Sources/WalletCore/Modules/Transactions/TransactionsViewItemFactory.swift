@@ -700,6 +700,7 @@ class TransactionsViewItemFactory {
                 }
             }
 
+#if !targetEnvironment(macCatalyst)
         case let record as ZcashShieldingTransactionRecord:
             iconType = .localIcon(imageName: record.direction.txIconName)
             title = record.direction.txTitle
@@ -717,7 +718,7 @@ class TransactionsViewItemFactory {
             if let lockState = item.transactionItem.lockState {
                 locked = lockState.locked
             }
-
+#endif
         case let record as SolanaIncomingTransactionRecord:
             iconType = singleValueIconType(kind: record.value.kind)
             title = "transactions.receive".localized

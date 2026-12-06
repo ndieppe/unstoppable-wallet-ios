@@ -108,7 +108,12 @@ class PrivateKeysViewController: ThemeViewController {
     }
 
     private func openMoneroPrivateKey(accountType: AccountType) {
-        guard let viewController = MoneroKeyViewController.instance(accountType: accountType, mode: .privateKeys) else {
+#if targetEnvironment(macCatalyst)
+        let viewController: UIViewController? = nil // Monero is not available in the Mac app
+#else
+        let viewController = MoneroKeyViewController.instance(accountType: accountType, mode: .privateKeys)
+#endif
+        guard let viewController else {
             return
         }
 

@@ -1,8 +1,10 @@
 import Combine
 import Foundation
 import MarketKit
+#if !targetEnvironment(macCatalyst)
 import ZODLSwiftWalletSDK
 
+#endif
 public class ZcashNodeManager {
     private let testNetManager: TestNetManager
     private let blockchainSettingsStorage: BlockchainSettingsStorage
@@ -160,6 +162,7 @@ extension ZcashNodeManager {
         }
     }
 
+#if !targetEnvironment(macCatalyst)
     private func validatedProbe(nodes: [ZcashNode]) async -> [(node: ZcashNode, responseTime: TimeInterval, height: BlockHeight)] {
         let network = ZcashNetworkBuilder.network(for: testNetManager.testNetEnabled ? .testnet : .mainnet)
         let expectedChainName = network.networkType == .mainnet ? "main" : "test"
@@ -182,6 +185,9 @@ extension ZcashNodeManager {
             return (node: node, responseTime: result.responseTime, height: result.blockHeight)
         }
     }
+#else
+    private func validatedProbe(nodes _: [ZcashNode]) async -> [(node: ZcashNode, responseTime: TimeInterval, height: Int)] { [] }
+#endif
 
     var customNodeRecords: [ZcashNodeRecord] {
         (try? zcashNodeStorage.getAll()) ?? []

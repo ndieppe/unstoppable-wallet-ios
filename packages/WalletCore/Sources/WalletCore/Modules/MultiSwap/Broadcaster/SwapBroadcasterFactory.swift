@@ -28,6 +28,7 @@ public enum SwapBroadcasterFactory {
 }
 
 public extension SwapBroadcasterFactory {
+#if !targetEnvironment(macCatalyst)
     static let unstoppableBroadcasters: [ISwapBroadcasterType.Type] = [
         EvmSwapBroadcaster.self,
         UtxoSwapBroadcaster.self,
@@ -42,4 +43,18 @@ public extension SwapBroadcasterFactory {
         ZanoSwapBroadcaster.self,
         ThorChainSwapBroadcaster.self,
     ]
+#else
+    // Mac app: no Monero, Zano or Zcash
+    static let unstoppableBroadcasters: [ISwapBroadcasterType.Type] = [
+        EvmSwapBroadcaster.self,
+        UtxoSwapBroadcaster.self,
+        TronSwapBroadcaster.self,
+        TonSwapBroadcaster.self,
+        StellarSwapBroadcaster.self,
+        SolanaSwapBroadcaster.self,
+        XrpSwapBroadcaster.self,
+        NearSwapBroadcaster.self,
+        ThorChainSwapBroadcaster.self,
+    ]
+#endif
 }

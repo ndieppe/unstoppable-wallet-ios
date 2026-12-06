@@ -54,13 +54,21 @@ struct BlockchainSettingsView: View {
                     stat(page: .blockchainSettings, event: .openBlockchainSettingsBtc(chainUid: item.blockchain.uid))
                 case .monero:
                     Coordinator.shared.present { isPresented in
+#if !targetEnvironment(macCatalyst)
                         MoneroNetworkView(blockchain: item.blockchain, isPresented: isPresented)
+#else
+                        EmptyView()
+#endif
                     }
 
                     stat(page: .blockchainSettings, event: .openBlockchainSettingsMonero)
                 case .zano:
                     Coordinator.shared.present { isPresented in
+#if !targetEnvironment(macCatalyst)
                         ZanoNetworkView(blockchain: item.blockchain, isPresented: isPresented)
+#else
+                        EmptyView()
+#endif
                     }
 
                     stat(page: .blockchainSettings, event: .openBlockchainSettingsZano)

@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import Foundation
 import HsExtensions
 import HsToolKit
@@ -185,3 +186,4 @@ extension ZcashBalanceService {
         )
     }
 }
+#endif

@@ -9,8 +9,10 @@ import ThorChainKit
 import TonSwift
 import TronKit
 import XrpKit
+#if !targetEnvironment(macCatalyst)
 import ZODLSwiftWalletSDK
 
+#endif
 public enum SendData {
     case evm(blockchainType: BlockchainType, transactionData: TransactionData, token: Token)
     case evmResend(blockchainType: BlockchainType, transaction: EvmKit.Transaction, type: ResendTransactionType)

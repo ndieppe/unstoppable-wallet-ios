@@ -21,6 +21,7 @@ public enum DestinationHelper {
             return cached
         }
 
+#if !targetEnvironment(macCatalyst)
         guard let adapter = Core.shared.adapterManager.adapter(for: token) as? ZcashAdapter,
               let address = try await adapter.getCustomUnifiedAddress()?.stringEncoded
         else {
@@ -35,6 +36,10 @@ public enum DestinationHelper {
             shieldedUnifiedAddresses[account.id] = address
             return address
         }
+#else
+        throw SwapError.noDestinationAddress
+#endif
+
     }
 
     static func forgetShieldedUnifiedAddress() {
@@ -46,6 +51,7 @@ public enum DestinationHelper {
     }
 
     public static func resolveDestinationUnified(token: Token, temporary: Destination? = nil) async throws -> Destination {
+#if !targetEnvironment(macCatalyst)
         if let adapter = Core.shared.adapterManager.adapter(for: token) as? ZcashAdapter,
            let uAddress = adapter.uAddress?.stringEncoded
         {
@@ -62,16 +68,25 @@ public enum DestinationHelper {
 
         let address = try await ZcashAdapter.firstAddress(accountType: account.type, addressType: .shielded)
         return .init(address: address, type: .nonExisting)
+#else
+        if let temporary {
+            return temporary
+        }
+        throw SwapError.noDestinationAddress
+#endif
+
     }
 
     public static func resolveDestination(token: Token, temporary: Destination? = nil) async throws -> Destination {
         let blockchainType = token.blockchainType
 
         switch Core.shared.adapterManager.adapter(for: token) {
+#if !targetEnvironment(macCatalyst)
         case let adapter as ZcashAdapter:
             if let tAddress = adapter.tAddress?.stringEncoded {
                 return .init(address: tAddress, type: .existing)
             }
+#endif
         case let adapter as IDepositAdapter: return .init(address: adapter.receiveAddress.address, type: .existing)
         default: ()
         }
@@ -98,23 +113,29 @@ public enum DestinationHelper {
             address = try BitcoinCashAdapter.firstAddress(accountType: account.type, tokenType: token.type)
         case .ecash:
             address = try ECashAdapter.firstAddress(accountType: account.type)
+#if !targetEnvironment(macCatalyst)
         case .dash:
             address = try DashAdapter.firstAddress(accountType: account.type)
+#endif
         case .litecoin:
             address = try LitecoinAdapter.firstAddress(accountType: account.type, tokenType: token.type)
         case .tron:
             address = try AccountAddress.tronAddress(account: account).base58
         case .stellar:
             address = try StellarKitManager.accountId(accountType: account.type)
+#if !targetEnvironment(macCatalyst)
         case .zcash:
             // provide transparent address for zcash swap
             address = try await ZcashAdapter.firstAddress(accountType: account.type, addressType: .transparent)
+#endif
         case .ton:
             address = try TonKitManager.address(accountType: account.type)
+#if !targetEnvironment(macCatalyst)
         case .monero:
             address = MoneroAdapter.address(accountType: account.type)
         case .zano:
             address = ZanoAdapter.address(accountType: account.type)
+#endif
         case .solana:
             address = try SolanaKitManager.address(accountType: account.type)
         case .xrp:

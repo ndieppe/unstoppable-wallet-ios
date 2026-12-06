@@ -1,7 +1,9 @@
 import Foundation
 import MarketKit
+#if !targetEnvironment(macCatalyst)
 import ZODLSwiftWalletSDK
 
+#endif
 // Thin Zcash conformer for the auto-select seam: node list and persistence come from
 // ZcashNodeManager, switching goes through the live adapter (switchTo, no rebuild).
 class ZcashNodeAutoSelectEngine {
@@ -15,6 +17,7 @@ class ZcashNodeAutoSelectEngine {
         self.adapterManager = adapterManager
     }
 
+#if !targetEnvironment(macCatalyst)
     // Project idiom for reaching a chain adapter: native token → adapter(for:) with a cast.
     // At most one exists — the zcash chain has a single native token per account.
     private var zcashAdapter: ZcashAdapter? {
@@ -23,6 +26,7 @@ class ZcashNodeAutoSelectEngine {
         }
         return adapterManager?.adapter(for: token) as? ZcashAdapter
     }
+#endif
 }
 
 extension ZcashNodeAutoSelectEngine: INodeAutoSelectEngine {
@@ -46,6 +50,7 @@ extension ZcashNodeAutoSelectEngine: INodeAutoSelectEngine {
             return
         }
 
+#if !targetEnvironment(macCatalyst)
         // No live wallet: nothing to switch, the next adapter is created on the winner.
         guard let adapter = zcashAdapter else {
             nodeManager.persistCurrent(node: node, blockchainType: .zcash)
@@ -53,6 +58,9 @@ extension ZcashNodeAutoSelectEngine: INodeAutoSelectEngine {
         }
 
         try await adapter.switchEndpoint(ZcashAdapter.endpoint(url: node.url))
+#else
+        nodeManager.persistCurrent(node: node, blockchainType: .zcash)
+#endif
         nodeManager.persistCurrent(node: node, blockchainType: .zcash)
     }
 }

@@ -2,8 +2,10 @@ import Combine
 import Foundation
 import MarketKit
 import RxSwift
+#if !targetEnvironment(macCatalyst)
 import ZODLSwiftWalletSDK
 
+#endif
 public class AdapterManager {
     private enum ZcashEndpointValidationError: Error {
         case noActiveAdapter
@@ -144,6 +146,7 @@ public class AdapterManager {
     private func handleZcashEndpointChange(blockchainType: BlockchainType) {
         guard blockchainType == .zcash else { return }
 
+#if !targetEnvironment(macCatalyst)
         let endpoint = ZcashAdapter.endpoint(url: zcashNodeManager.node(blockchainType: .zcash).url)
 
         let adapters = queue.sync {
@@ -165,8 +168,10 @@ public class AdapterManager {
                 }
             }
         }
+#endif
     }
 
+#if !targetEnvironment(macCatalyst)
     private func revertZcashSelection(to adapter: ZcashAdapter, failedURL: URL) {
         // revert only while the failed target is still the persisted choice —
         // a newer user selection must not be clobbered by an older failure
@@ -182,6 +187,7 @@ public class AdapterManager {
 
         zcashNodeManager.setCurrent(node: node, blockchainType: .zcash)
     }
+#endif
 
     private func refreshAdapters(wallets: [Wallet]) {
         guard !wallets.isEmpty else {
@@ -261,6 +267,7 @@ extension AdapterManager {
         }
     }
 
+#if !targetEnvironment(macCatalyst)
     private var zcashAdapter: ZcashAdapter? {
         queue.sync {
             _adapterData.adapterMap.first { wallet, _ in wallet.token.blockchainType == .zcash }?.value as? ZcashAdapter
@@ -285,7 +292,9 @@ extension AdapterManager {
             throw ZcashEndpointValidationError.unavailable
         }
     }
-
+#else
+    func validateZcashEndpoint(_: URL) async throws {}
+#endif
     func refresh() {
         DispatchQueue.global(qos: .background).async {
             for blockchain in self.evmBlockchainManager.allBlockchains {
@@ -317,7 +326,9 @@ extension AdapterManager {
             } else if wallet.token.blockchainType == .solana {
                 self.solanaKitManager.solanaKit?.refresh()
             } else if wallet.token.blockchainType == .monero {
+#if !targetEnvironment(macCatalyst)
                 (self._adapterData.adapterMap[wallet] as? MoneroAdapter)?.restart()
+#endif
             } else if wallet.token.blockchainType == .zano {
                 self.zanoKitManager.kit?.restart()
             } else {

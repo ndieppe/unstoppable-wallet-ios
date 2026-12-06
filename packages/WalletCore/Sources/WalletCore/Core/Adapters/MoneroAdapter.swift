@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import Combine
 import Foundation
 import HdWalletKit
@@ -510,3 +511,4 @@ extension MoneroKit.SendPriority {
         }
     }
 }
+#endif

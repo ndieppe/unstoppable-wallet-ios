@@ -74,7 +74,12 @@ class PublicKeysViewController: ThemeViewController {
     }
 
     private func openMoneroPublicKey() {
-        guard let viewController = MoneroKeyViewController.instance(accountType: viewModel.accountType, mode: .publicKeys) else {
+#if targetEnvironment(macCatalyst)
+        let viewController: UIViewController? = nil // Monero is not available in the Mac app
+#else
+        let viewController = MoneroKeyViewController.instance(accountType: viewModel.accountType, mode: .publicKeys)
+#endif
+        guard let viewController else {
             return
         }
 

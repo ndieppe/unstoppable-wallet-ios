@@ -1,15 +1,21 @@
 import BigInt
 import EvmKit
+#if !targetEnvironment(macCatalyst)
 import MoneroKit
 import ZODLSwiftWalletSDK
 
+#endif
 public enum TransactionSettings {
     case evm(gasPriceData: GasPriceData, nonce: Int?)
     case bitcoin(satoshiPerByte: Int)
     case bitcoinResend(minFee: Int, recommendedFee: Int? = nil)
+#if !targetEnvironment(macCatalyst)
     case monero(priority: MoneroKit.SendPriority)
+#endif
     case aa(maxFeePerGas: BigUInt, maxPriorityFeePerGas: BigUInt, nonce: BigUInt)
+#if !targetEnvironment(macCatalyst)
     case zcash(zip317MarginalFee: Zatoshi)
+#endif
 
     var gasPriceData: GasPriceData? {
         switch self {
@@ -32,6 +38,7 @@ public enum TransactionSettings {
         }
     }
 
+#if !targetEnvironment(macCatalyst)
     var moneroPriority: MoneroKit.SendPriority? {
         switch self {
         case let .monero(priority): return priority
@@ -45,4 +52,5 @@ public enum TransactionSettings {
         default: return nil
         }
     }
+#endif
 }

@@ -1,8 +1,10 @@
 import Combine
 import Foundation
 import HdWalletKit
+#if !targetEnvironment(macCatalyst)
 import MoneroKit
 
+#endif
 class RestoreMnemonicViewModel: ObservableObject {
     private let accountFactory = Core.shared.accountFactory
 

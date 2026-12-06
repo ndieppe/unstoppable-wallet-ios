@@ -27,7 +27,14 @@ public extension TransactionServiceFactory {
         EvmTransactionService.self,
         BitcoinResendTransactionService.self,
         UtxoTransactionService.self,
+    ] + droppedOnMac
+
+#if !targetEnvironment(macCatalyst)
+    private static let droppedOnMac: [TransactionService.Type] = [
         MoneroTransactionService.self,
         ZcashTransactionService.self,
     ]
+#else
+    private static let droppedOnMac: [TransactionService.Type] = []
+#endif
 }

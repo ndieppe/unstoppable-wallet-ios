@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import EvmKit
 import Foundation
 import MarketKit
@@ -47,3 +48,4 @@ extension MoneroFeeSettingsViewModel {
         service.set(priority: priority)
     }
 }
+#endif

@@ -1,6 +1,8 @@
 import BitcoinCashKit
 import BitcoinKit
+#if !targetEnvironment(macCatalyst)
 import DashKit
+#endif
 import Foundation
 import HdWalletKit
 import LitecoinKit
@@ -268,7 +270,11 @@ extension ExtendedKeyService {
             case .bitcoin: return BitcoinKit.MainNet().coinType
             case .bitcoinCash: return BitcoinCashKit.MainNet().coinType
             case .litecoin: return LitecoinKit.MainNet().coinType
+#if !targetEnvironment(macCatalyst)
             case .dash: return DashKit.MainNet().coinType
+#else
+            case .dash: return 5 // Dash's BIP44 coin type; DashKit is not in the Mac app
+#endif
             }
         }
     }

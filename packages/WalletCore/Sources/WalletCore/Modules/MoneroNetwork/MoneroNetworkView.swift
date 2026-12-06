@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import Kingfisher
 import MarketKit
 import SwiftUI
@@ -198,3 +199,4 @@ struct MoneroNetworkNodeSettingsView: View {
         }
     }
 }
+#endif

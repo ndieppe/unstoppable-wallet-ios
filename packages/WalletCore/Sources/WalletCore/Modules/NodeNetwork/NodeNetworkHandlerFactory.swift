@@ -23,9 +23,16 @@ public enum NodeNetworkHandlerFactory {
 }
 
 public extension NodeNetworkHandlerFactory {
+#if !targetEnvironment(macCatalyst)
     static let unstoppableHandlers: [NodeNetworkHandlerProvider.Type] = [
         ZcashNodeNetworkHandler.self,
         XrpNodeNetworkHandler.self,
         NearNodeNetworkHandler.self,
     ]
+#else
+    static let unstoppableHandlers: [NodeNetworkHandlerProvider.Type] = [
+        XrpNodeNetworkHandler.self,
+        NearNodeNetworkHandler.self,
+    ]
+#endif
 }

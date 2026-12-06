@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 class MoneroReceiveAddressService: BaseReceiveAddressService {
     var moneroAdapter: MoneroAdapter? { super.adapter as? MoneroAdapter }
 
@@ -32,3 +33,4 @@ extension MoneroReceiveAddressService {
         }
     }
 }
+#endif

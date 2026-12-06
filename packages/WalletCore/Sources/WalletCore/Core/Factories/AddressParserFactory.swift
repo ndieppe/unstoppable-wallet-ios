@@ -1,12 +1,16 @@
 import BitcoinCashKit
 import BitcoinCore
 import BitcoinKit
+#if !targetEnvironment(macCatalyst)
 import DashKit
+#endif
 import ECashKit
 import LitecoinKit
 import MarketKit
+#if !targetEnvironment(macCatalyst)
 import ZODLSwiftWalletSDK
 
+#endif
 enum AddressParserFactory {
     static func parser(blockchainType: BlockchainType?, tokenType: TokenType?) -> AddressUriParser {
         AddressUriParser(blockchainType: blockchainType, tokenType: tokenType)
@@ -20,9 +24,14 @@ enum AddressParserFactory {
             let specificAddressConverter: IAddressConverter?
             let network: INetwork
             switch blockchainType {
+#if !targetEnvironment(macCatalyst)
             case .dash:
                 network = DashKit.MainNet()
                 specificAddressConverter = nil
+#else
+            case .dash:
+                return []
+#endif
             case .litecoin:
                 network = LitecoinKit.MainNet()
                 specificAddressConverter = SegWitBech32AddressConverter(prefix: network.bech32PrefixPattern, scriptConverter: scriptConverter)
@@ -77,6 +86,7 @@ enum AddressParserFactory {
             return [ThorChainAddressParserItem()]
         case .mayaChain:
             return [ThorChainAddressParserItem(blockchainType: .mayaChain, network: .mayaMainnet)]
+#if !targetEnvironment(macCatalyst)
         case .zcash:
             let network = ZcashNetworkBuilder.network(for: ZcashAdapter.networkType)
             let validator = ZcashAddressValidator(network: network)
@@ -97,12 +107,17 @@ enum AddressParserFactory {
             }
 
             return handlers
+#else
+        case .zcash:
+            return []
+#endif
         case .solana:
             return [SolanaAddressParserItem()]
         case .ton:
             return [TonAddressParserItem()]
         case .stellar:
             return [StellarAddressParserItem()]
+#if !targetEnvironment(macCatalyst)
         case .monero:
             return [MoneroAddressParserItem()]
         case .zano:
@@ -114,6 +129,10 @@ enum AddressParserFactory {
             }
 
             return handlers
+#else
+        case .monero, .zano:
+            return []
+#endif
         case .xrp:
             return [XrpAddressParserItem()]
         case .near:
@@ -138,9 +157,15 @@ enum AddressParserFactory {
 
 extension AddressParserFactory {
     enum ParserFilter {
+#if !targetEnvironment(macCatalyst)
         static let zCashTransparentOnly: Self = .zCashTypes(.transparent)
 
         case zCashTypes(ZcashAdapter.AddressType)
+#else
+        static let zCashTransparentOnly: Self = .zCashTypes(.transparent)
+
+        case zCashTypes(ZcashAddressTypeStub)
+#endif
         // can be updated with btc addresses (like Only Legacy or SegWit)
     }
 }

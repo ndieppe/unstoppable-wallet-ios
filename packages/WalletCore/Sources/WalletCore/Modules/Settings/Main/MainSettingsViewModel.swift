@@ -72,6 +72,7 @@ class MainSettingsViewModel: ObservableObject {
         didSet {
             localStorage.emulateZcashMigration = emulateZcashMigration
 
+#if !targetEnvironment(macCatalyst)
             // turning the toggle off clears the migration-history markers so the flow can be re-run
             if !emulateZcashMigration,
                let token = try? Core.shared.coinManager.token(query: .init(blockchainType: .zcash, tokenType: .native)),
@@ -79,6 +80,7 @@ class MainSettingsViewModel: ObservableObject {
             {
                 adapter.clearMigrationHistory()
             }
+#endif
         }
     }
 

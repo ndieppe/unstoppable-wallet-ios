@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import Combine
 import Foundation
 import MarketKit
@@ -95,3 +96,4 @@ extension ZcashNodeNetworkHandler: ICustomNodeHandler {
         stat(page: .blockchainSettingsZcash, event: .deleteCustomZcashNode(chainUid: blockchain.uid))
     }
 }
+#endif

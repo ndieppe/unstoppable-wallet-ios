@@ -15,8 +15,10 @@ import TronKit
 import UIKit
 import UniswapKit
 import XrpKit
+#if !targetEnvironment(macCatalyst)
 import ZODLSwiftWalletSDK
 
+#endif
 public protocol IWidgetRefresher {
     func refreshAll()
     func refreshWatchlist()

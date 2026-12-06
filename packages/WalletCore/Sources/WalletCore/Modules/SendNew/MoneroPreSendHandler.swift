@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import Combine
 import Foundation
 import MarketKit
@@ -177,3 +178,4 @@ extension MoneroPreSendHandler: IPreSendHandler {
         return .valid(sendData: .monero(token: token, amount: moneroAmount, address: address, memo: memo, selectedKeyImages: customOutputs.map { $0.map(\.keyImage) }))
     }
 }
+#endif

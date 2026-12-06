@@ -22,13 +22,13 @@ struct MainView: View {
                 TabView(selection: $viewModel.selectedTab) {
                     if viewModel.showMarket {
                         MarketView()
-                            .tabItem { Label("", image: "market_filled") }
+                            .tabItem { tabLabel("Markets", image: "market_filled") }
                             .tag(MainViewModel.Tab.markets)
                             .tint(.themeLeah)
                     }
 
                     WalletView(viewModel: walletViewModel, selectedWallet: $selectedWallet)
-                        .tabItem { Label("", image: "wallet_filled") }
+                        .tabItem { tabLabel("Wallet", image: "wallet_filled") }
                         .tag(MainViewModel.Tab.wallet)
                         .tint(.themeLeah)
 
@@ -39,13 +39,13 @@ struct MainView: View {
                             sendPresented: $swapSendPresented,
                             splitRecipientsPresented: $splitRecipientsPresented
                         )
-                        .tabItem { Label("", image: "swap_filled") }
+                        .tabItem { tabLabel("Swap", image: "swap_filled") }
                         .tag(MainViewModel.Tab.swap)
                         .tint(.themeLeah)
                     }
 
                     MainSettingsView(walletConnectPresented: $walletConnectPresented)
-                        .tabItem { Label("", image: "settings_filled") }
+                        .tabItem { tabLabel("Settings", image: "settings_filled") }
                         .tag(MainViewModel.Tab.settings)
                         .badge(badgeViewModel.badge.map { _ in "1" })
                         .tint(.themeLeah)
@@ -262,5 +262,17 @@ struct ToolbarBadgeModifier: ViewModifier {
                         .offset(x: 3, y: -3)
                 }
             }
+    }
+}
+
+extension MainView {
+    // iPhone shows the tab bar as icons only. The Mac build uses the iPad layout, where the
+    // tab bar is drawn from the titles, so empty titles leave no tab bar at all on Mac.
+    func tabLabel(_ title: String, image: String) -> Label<Text, Image> {
+        #if targetEnvironment(macCatalyst)
+            Label(title, image: image)
+        #else
+            Label("", image: image)
+        #endif
     }
 }

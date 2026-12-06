@@ -45,11 +45,19 @@ struct BalanceErrorBottomView: View {
                         }
                     case let .monero(blockchain):
                         Coordinator.shared.present { isPresented in
+#if !targetEnvironment(macCatalyst)
                             MoneroNetworkView(blockchain: blockchain, isPresented: isPresented)
+#else
+                            EmptyView()
+#endif
                         }
                     case let .zano(blockchain):
                         Coordinator.shared.present { isPresented in
+#if !targetEnvironment(macCatalyst)
                             ZanoNetworkView(blockchain: blockchain, isPresented: isPresented)
+#else
+                            EmptyView()
+#endif
                         }
                     case let .zcash(blockchain):
                         Coordinator.shared.present { isPresented in

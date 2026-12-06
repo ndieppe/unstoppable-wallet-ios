@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import Foundation
 import MarketKit
 import MoneroKit
@@ -18,3 +19,4 @@ class MoneroAddressParserItem: IAddressParserItem {
         Single.just(MoneroKit.Kit.isValid(address: address, networkType: MoneroAdapter.networkType))
     }
 }
+#endif

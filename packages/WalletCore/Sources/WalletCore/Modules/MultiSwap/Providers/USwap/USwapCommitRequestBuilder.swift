@@ -81,8 +81,13 @@ public final class USwapCommitRequestBuilder {
             default:
                 return nil
             }
+#if !targetEnvironment(macCatalyst)
         case .bitcoinResend, .monero, .aa, .zcash, .none:
             return nil
+#else
+        case .bitcoinResend, .aa, .none:
+            return nil
+#endif
         }
     }
 

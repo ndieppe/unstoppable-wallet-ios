@@ -415,8 +415,7 @@ public enum SwapProviderResolver: ISwapProviderResolver {
     private static func uSwapFinalQuoteFactory() -> USwapFinalQuoteFactory {
         let adapterManager = Core.shared.adapterManager
 
-        return USwapFinalQuoteFactory(
-            builders: [
+        var builders: [USwapFinalQuoteBuilder] = [
                 USwapEvmFinalQuoteBuilder(
                     evmBlockchainManager: Core.shared.evmBlockchainManager,
                     evmFeeEstimator: EvmFeeEstimator(),
@@ -427,17 +426,22 @@ public enum SwapProviderResolver: ISwapProviderResolver {
                     tronKitManager: Core.shared.tronAccountManager.tronKitManager,
                     adapterManager: adapterManager
                 ),
-                USwapZcashFinalQuoteBuilder(adapterManager: adapterManager),
                 USwapTonFinalQuoteBuilder(accountManager: Core.shared.accountManager, adapterManager: adapterManager),
                 USwapStellarFinalQuoteBuilder(adapterManager: adapterManager),
-                USwapMoneroFinalQuoteBuilder(adapterManager: adapterManager),
-                USwapZanoFinalQuoteBuilder(adapterManager: adapterManager),
                 USwapSolanaFinalQuoteBuilder(adapterManager: adapterManager, solanaKitManager: Core.shared.solanaKitManager),
                 USwapXrpFinalQuoteBuilder(adapterManager: adapterManager),
                 USwapThorChainFinalQuoteBuilder(adapterManager: adapterManager),
                 USwapNearFinalQuoteBuilder(adapterManager: adapterManager),
             ]
-        )
+#if !targetEnvironment(macCatalyst)
+        builders += [
+            USwapZcashFinalQuoteBuilder(adapterManager: adapterManager),
+            USwapMoneroFinalQuoteBuilder(adapterManager: adapterManager),
+            USwapZanoFinalQuoteBuilder(adapterManager: adapterManager),
+        ]
+#endif
+
+        return USwapFinalQuoteFactory(builders: builders)
     }
 
     private static func uSwapTracker(api: USwapMultiSwapApi) -> USwapTracker {

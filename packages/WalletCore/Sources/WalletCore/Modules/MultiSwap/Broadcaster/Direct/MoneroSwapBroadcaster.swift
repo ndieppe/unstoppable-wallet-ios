@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import Foundation
 import MarketKit
 
@@ -40,3 +41,4 @@ extension MoneroSwapBroadcaster: ISwapBroadcasterType {
         return MoneroSwapBroadcaster(adapterManager: Core.shared.adapterManager)
     }
 }
+#endif

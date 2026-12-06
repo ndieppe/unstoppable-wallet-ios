@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import Combine
 import MarketKit
 import MoneroKit
@@ -51,3 +52,4 @@ extension MoneroTransactionService: ITransactionService {
 
     func sync() async throws {}
 }
+#endif

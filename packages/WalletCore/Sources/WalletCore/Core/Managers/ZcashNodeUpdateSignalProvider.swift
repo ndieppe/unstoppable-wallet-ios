@@ -53,6 +53,7 @@ class ZcashNodeUpdateSignalProvider {
         adapterCancellables = []
         queue.async { [weak self] in self?.reset() }
 
+#if !targetEnvironment(macCatalyst)
         let zcashAdapter = adapterData.adapterMap.first { wallet, _ in wallet.token.blockchainType == .zcash }?.value as? ZcashAdapter
         guard let zcashAdapter else { return }
 
@@ -66,6 +67,7 @@ class ZcashNodeUpdateSignalProvider {
         zcashAdapter.stallSignalPublisher
             .sink { [weak self] in self?.updateSignalSubject.send() }
             .store(in: &adapterCancellables)
+#endif
     }
 
     private func handle(state: AdapterState) {

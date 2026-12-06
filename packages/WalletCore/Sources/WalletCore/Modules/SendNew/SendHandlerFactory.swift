@@ -58,6 +58,7 @@ public enum SendHandlerFactory {
 }
 
 public extension SendHandlerFactory {
+#if !targetEnvironment(macCatalyst)
     static let unstoppableHandlers: [SendHandler.Type] = [
         PrivateSendHandlerProvider.self,
         CrossPayHandlerProvider.self,
@@ -81,7 +82,29 @@ public extension SendHandlerFactory {
         SplitSwapSendHandler.self,
         TonConnectSendHandler.self,
     ]
+#else
+    // Mac app: no Monero, Zano, Zcash or Dash
+    static let unstoppableHandlers: [SendHandler.Type] = [
+        PrivateSendHandlerProvider.self,
+        CrossPayHandlerProvider.self,
+        EvmSendHandler.self,
+        EvmResendHandler.self,
+        BitcoinResendHandler.self,
+        BitcoinSendHandler.self,
+        TronSendHandler.self,
+        ThorChainSendHandler.self,
+        TonSendHandler.self,
+        StellarSendHandler.self,
+        SolanaSendHandler.self,
+        XrpSendHandler.self,
+        NearSendHandler.self,
+        MultiSwapSendHandler.self,
+        SplitSwapSendHandler.self,
+        TonConnectSendHandler.self,
+    ]
+#endif
 
+#if !targetEnvironment(macCatalyst)
     static let unstoppablePreSendHandlers: [PreSendHandler.Type] = [
         EvmPreSendHandler.self,
         BitcoinPreSendHandler.self,
@@ -96,4 +119,18 @@ public extension SendHandlerFactory {
         MoneroPreSendHandler.self,
         ZanoPreSendHandler.self,
     ]
+#else
+    // Mac app: no Monero, Zano, Zcash or Dash
+    static let unstoppablePreSendHandlers: [PreSendHandler.Type] = [
+        EvmPreSendHandler.self,
+        BitcoinPreSendHandler.self,
+        TronPreSendHandler.self,
+        ThorChainPreSendHandler.self,
+        TonPreSendHandler.self,
+        SolanaPreSendHandler.self,
+        StellarPreSendHandler.self,
+        XrpPreSendHandler.self,
+        NearPreSendHandler.self,
+    ]
+#endif
 }

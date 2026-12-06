@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst) // Monero, Zano, Zcash and Dash are not available in the Mac app
 import Foundation
 import HsExtensions
 import HsToolKit
@@ -128,3 +129,4 @@ class ZcashHistoryService {
         transactionPool?.transaction(by: hash)?.raw?.hs.hex
     }
 }
+#endif

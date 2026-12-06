@@ -40,6 +40,7 @@ class FeeSettingsViewFactory {
                     return AnyView(view)
                 }
             }
+#if !targetEnvironment(macCatalyst)
         case let service as MoneroTransactionService:
             if case let .monero(amount, address) = feeData {
                 let view = MoneroFeeSettingsView(
@@ -56,6 +57,7 @@ class FeeSettingsViewFactory {
         case is ZcashTransactionService:
             // RESEARCH SHIM: upstream has no custom zip317 fee (HS delta, replayed in step 3).
             return nil
+#endif
         default: ()
         }
 
